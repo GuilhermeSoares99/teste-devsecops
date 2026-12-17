@@ -1,0 +1,23 @@
+name: Vigia de Seguranca
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar-codigo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Pegar os arquivos do projeto
+        uses: actions/checkout@v4
+
+      - name: 2. Preparar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 3. Instalar o vigia de seguranca (Bandit)
+        run: pip install bandit
+
+      - name: 4. Procurar falhas no codigo
+        run: bandit -r app.py
